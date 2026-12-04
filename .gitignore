@@ -1,0 +1,12 @@
+# Test outputs (reports, json results)
+results/*
+!results/.gitkeep
+
+# Secrets / local env
+.env
+*.local.json
+
+# Node / editor
+node_modules/
+.vscode/*
+!.vscode/extensions.json
