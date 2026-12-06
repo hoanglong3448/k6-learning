@@ -738,7 +738,7 @@ Gợi ý kết hợp: scenario + data từ file + correlation + check + threshol
 - [x] Bài 5 – Đọc metrics, xuất HTML report
 - [x] Bài 6 – `02-options-stages.js`
 - [x] Bài 7 – Đăng nhập k6 cloud, chạy 1 test trên cloud
-- [ ] Bài 8 – `03-recorded.js` từ k6 Studio
+- [x] Bài 8 – `03-recorded.js` từ k6 Studio
 - [x] Bài 9 – `04-checks.js`
 - [x] Bài 10 – `05-thresholds.js`
 - [x] Bài 11 – `06-groups.js`
