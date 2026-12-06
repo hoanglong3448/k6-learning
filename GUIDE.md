@@ -733,23 +733,23 @@ Gợi ý kết hợp: scenario + data từ file + correlation + check + threshol
 
 ## Checklist tiến độ
 
-- [ ] Bài 3 – Cài k6, `k6 version` chạy được
-- [ ] Bài 4 – `01-first-test.js`
-- [ ] Bài 5 – Đọc metrics, xuất HTML report
-- [ ] Bài 6 – `02-options-stages.js`
+- [x] Bài 3 – Cài k6, `k6 version` chạy được
+- [x] Bài 4 – `01-first-test.js`
+- [x] Bài 5 – Đọc metrics, xuất HTML report
+- [x] Bài 6 – `02-options-stages.js`
 - [ ] Bài 7 – Đăng nhập k6 cloud, chạy 1 test trên cloud
 - [ ] Bài 8 – `03-recorded.js` từ k6 Studio
-- [ ] Bài 9 – `04-checks.js`
-- [ ] Bài 10 – `05-thresholds.js`
-- [ ] Bài 11 – `06-groups.js`
-- [ ] Bài 12 – `07-data-json.js`
-- [ ] Bài 13 – `08-data-csv.js`
-- [ ] Bài 14 – `09-unique-data.js`
-- [ ] Bài 15 – `10-env.js`
-- [ ] Bài 16 – `lib/auth.js` + `11-modules.js`
-- [ ] Bài 17 – `12-lifecycle.js`
-- [ ] Bài 18 – `13-executors.js`
-- [ ] Bài 19 – `14-multi-scenarios.js`
-- [ ] Bài 20 – Debug bằng `--http-debug`
-- [ ] Bài 21 – `15-correlation.js`
-- [ ] Bài 22 – Bài tổng hợp
+- [x] Bài 9 – `04-checks.js`
+- [x] Bài 10 – `05-thresholds.js`
+- [x] Bài 11 – `06-groups.js`
+- [x] Bài 12 – `07-data-json.js`
+- [x] Bài 13 – `08-data-csv.js`
+- [x] Bài 14 – `09-unique-data.js`
+- [x] Bài 15 – `10-env.js`
+- [x] Bài 16 – `lib/auth.js` + `11-modules.js`
+- [x] Bài 17 – `12-lifecycle.js`
+- [x] Bài 18 – `13-executors.js`
+- [x] Bài 19 – `14-multi-scenarios.js`
+- [x] Bài 20 – Debug bằng `--http-debug`
+- [x] Bài 21 – `15-correlation.js`
+- [x] Bài 22 – Bài tổng hợp
