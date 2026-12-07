@@ -67,3 +67,23 @@ Expected: all thresholds ✓, exit code 0, `iterations{scenario:shopping_users}`
 docker compose -f nopcommerce/docker-compose.yml down       # keep data
 docker compose -f nopcommerce/docker-compose.yml down -v    # delete data too
 ```
+
+## 5. Clean up the machine (optional)
+
+Docker and WSL are only needed for exam 01. After the exam passed they were removed like this:
+
+```powershell
+docker compose -f nopcommerce/docker-compose.yml down -v
+docker system prune -af --volumes                          # remove the images
+winget uninstall --id Docker.DockerDesktop -e
+wsl --uninstall                                            # remove the WSL package
+```
+
+To switch the WSL Windows features off as well, run in **PowerShell as Administrator**, then restart:
+
+```powershell
+Disable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux -NoRestart
+Disable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -NoRestart
+```
+
+To run exam 01 again later, start over from step 1.
