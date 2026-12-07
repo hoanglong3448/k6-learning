@@ -36,18 +36,23 @@ Open http://localhost:5000. The first visit shows the install wizard:
 |---|---|
 | Admin email / password | anything you like (local only) |
 | Create sample data | **checked** (the exam needs products) |
-| Database | **PostgreSQL** |
+| Database | **Microsoft SQL Server** |
 | Server name | `nop_db` |
 | Database name | `nopcommerce` |
-| Username / password | `nop` / `nop_local_pw` |
+| SQL authentication | username `sa`, password `Nop_local_Passw0rd` |
 | Create database if it doesn't exist | checked |
 
-Click **Install** and wait a few minutes until the store home page appears.
+Click **Install** and wait about a minute. The app restarts itself after the install
+(the compose file has `restart: unless-stopped`); refresh until the store home page appears.
+If it keeps showing the install page, run `docker restart nopcommerce-nop_web-1`.
 
-If the page does not load, check the container port with `docker ps` and the logs with
-`docker compose -f nopcommerce/docker-compose.yml logs nop_web`.
+Why SQL Server: with PostgreSQL the install failed with `type "citext" does not exist`,
+even after creating the extension.
 
 ## 3. Run the exam
+
+Warm the store up first (open a few pages in the browser). Right after a restart the .NET app
+is cold, and the first logins take ~6 s, which fails the login p(95) threshold.
 
 ```powershell
 $env:K6_WEB_DASHBOARD="true"; $env:K6_WEB_DASHBOARD_EXPORT="results/exam-01-report.html"

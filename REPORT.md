@@ -5,16 +5,16 @@ Repository: `K6-Learning`
 
 ## Summary
 
-I finished lessons 1 to 21 of a 22-lesson k6 course. They go from installation and a first script to correlation, scenarios and Grafana Cloud. Lesson 22 is two required final exams.
+I finished all 22 lessons of a k6 course, including the two required final exams. The lessons go from installation and a first script to correlation, scenarios and Grafana Cloud.
 
-I wrote 21 k6 scripts and ran them against QuickPizza, Grafana's public demo app. Every lesson run passed its checks and thresholds with 0% failed requests. The one exception is a script that fails a threshold on purpose to show exit code 99.
+I wrote 21 k6 scripts. The lesson scripts and Exam 02 ran against QuickPizza, Grafana's public demo app, and Exam 01 ran against a nopCommerce store I set up locally in Docker. Every run passed its checks and thresholds with 0% failed requests. The one exception is a script that fails a threshold on purpose to show exit code 99.
 
 Final exam status:
 
 | Exam | Status | Result |
 |---|---|---|
 | Exam 02: register users, then log in, create a record and log out at 5 iterations/s for 30 s | **Passed** | 770 of 770 checks, 6 of 6 thresholds, 0% errors, 0 dropped iterations |
-| Exam 01: register users on a local nopCommerce store, plus 10 shoppers who log in, browse and add to cart | **Script ready, not run yet** | Needs a local nopCommerce store (WSL and Docker Desktop, which need admin rights) |
+| Exam 01: register users on a local nopCommerce store (ramp 10 s, 1 min load, ramp down 10 s), plus 10 shoppers who log in, browse and add to cart, 5 iterations each | **Passed** | 914 of 914 checks, 6 of 6 thresholds, 0% errors, 50 shopper iterations, 309 registrations, login p(95) 203 ms |
 
 I also wrote a free practice script (`16-final.js`). Two user groups run in parallel, test data comes from a file, the token and pizza id are passed between requests, and thresholds decide pass or fail. It finished with 198 of 198 checks and 4 of 4 thresholds passing.
 
@@ -46,7 +46,7 @@ I can now write a load test for one of our REST APIs and run it in a CI/CD pipel
 | Correlation | 21 | Reading a token and an id from one response and sending them in the next request | Passed |
 | Practice exercise | 22 | One script that uses all of the above (`16-final.js`) | 198 of 198 checks, 4 of 4 thresholds |
 | Final exam 02 | 22 | `shared-iterations` registration plus a `constant-arrival-rate` login, create and logout flow (`exam-02.js`) | Passed: 770 of 770 checks, 151 iterations at 5/s, 0% errors |
-| Final exam 01 | 22 | `ramping-vus` registration plus `per-vu-iterations` shoppers on nopCommerce, with the anti-forgery token read from HTML (`exam-01.js`) | Script validated with `k6 inspect`; waiting for a local nopCommerce store |
+| Final exam 01 | 22 | `ramping-vus` registration plus `per-vu-iterations` shoppers on nopCommerce, with the anti-forgery token read from HTML (`exam-01.js`) | Passed: 914 of 914 checks, 0% errors, login p(95) 203 ms on a warm store |
 
 ## What I learned about k6
 
@@ -73,6 +73,8 @@ Smoke, load, stress, spike and soak tests differ only in their stages or executo
 | k6 Studio generated a script with 20 VUs for 5 minutes 30 seconds | Reduced it to 5 VUs because QuickPizza is a public site. Generated load settings always need a review |
 | The recorded script contained a hard-coded token, and the recording included a WebSocket connection | k6 Studio left the WebSocket out of the HTTP script. On a real system the hard-coded token should be replaced with correlation |
 | Exam 02: about 75% of logins failed with 401 although a single-user debug run worked | QuickPizza runs several servers behind a load balancer, each with its own user store, and the `AWSALB` cookie keeps a client on one server. k6 clears cookies after every iteration, so later iterations reached servers that did not know the account. I fixed it with `noCookiesReset: true` and by having each VU register its own account instead of using `setup()`. Lesson: a 1-VU debug run can hide problems that only show up across iterations and VUs |
+| Exam 01: the nopCommerce install failed on PostgreSQL (`type "citext" does not exist`) | Switched the local database to SQL Server, which is what nopCommerce's own Docker setup uses. After the install wizard the app stops itself, so the container needs `restart: unless-stopped` |
+| Exam 01: the first run failed only the login threshold, p(95) 5.94 s with a median of 109 ms | The store had just restarted, and 10 users logged in during the first second while .NET was still warming up. On a warm store login p(95) was 203 ms. Lesson: warm up the system, or leave the warm-up out of the thresholds, before judging response times. The cold run is kept in `results/exam-01-cold-start.log` |
 | The exam site `test-api.k6.io` has been shut down | Mapped each exam step to the matching QuickPizza endpoint (register, token login, create a rating as the new record, token logout) |
 | I first used the wrong kind of token to log in to Grafana Cloud | k6 needs a Personal token, which is separate from the access policy tokens other Grafana products use. Tokens stay out of git |
 
@@ -85,10 +87,9 @@ Smoke, load, stress, spike and soak tests differ only in their stages or executo
 
 ## Next steps
 
-1. Install WSL and Docker Desktop, start the local nopCommerce store (`nopcommerce/README.md`) and run Final exam 01.
-2. Try k6 on a real project API in dev or staging, starting with a smoke test and a small load test.
-3. Agree performance targets with the team so they can be written as thresholds.
-4. Add k6 to the CI pipeline (Azure DevOps or GitHub Actions) as a quality gate.
-5. Learn the `k6/browser` module for front-end performance, gRPC and WebSocket testing, `xk6` extensions, and sending metrics to Grafana or Prometheus.
+1. Try k6 on a real project API in dev or staging, starting with a smoke test and a small load test.
+2. Agree performance targets with the team so they can be written as thresholds.
+3. Add k6 to the CI pipeline (Azure DevOps or GitHub Actions) as a quality gate.
+4. Learn the `k6/browser` module for front-end performance, gRPC and WebSocket testing, `xk6` extensions, and sending metrics to Grafana or Prometheus.
 
 The scripts for each lesson are in `scripts/`, and the lesson guide is `GUIDE.md`.

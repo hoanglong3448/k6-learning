@@ -1,19 +1,23 @@
 # Local nopCommerce for Final exam 01
 # Start:  docker compose -f nopcommerce/docker-compose.yml up -d
 # Open:   http://localhost:5000  (first visit shows the install wizard)
-# Stop:   docker compose -f nopcommerce/docker-compose.yml down
+# Stop:   docker compose -f nopcommerce/docker-compose.yml down -v
+#
+# SQL Server is used because the nopCommerce image failed its PostgreSQL migration
+# ("type citext does not exist") even with the extension installed.
 services:
   nop_db:
-    image: postgres:16
+    image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
-      POSTGRES_USER: nop
-      POSTGRES_PASSWORD: nop_local_pw
-      POSTGRES_DB: nopcommerce
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: Nop_local_Passw0rd
     volumes:
-      - nop_db_data:/var/lib/postgresql/data
+      - nop_db_data:/var/opt/mssql
 
   nop_web:
     image: nopcommerceteam/nopcommerce:latest
+    restart: unless-stopped # the app stops itself after the install wizard and must come back up
     depends_on:
       - nop_db
     environment:

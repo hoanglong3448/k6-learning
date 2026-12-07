@@ -740,4 +740,4 @@ The course site `test-api.k6.io` is shut down (it redirects to QuickPizza), so t
 - [x] Lesson 21: `15-correlation.js`
 - [x] Lesson 22 (practice): `16-final.js`
 - [x] Final exam 02: `exam-02.js`, all thresholds passed
-- [ ] Final exam 01: `exam-01.js` written, waiting for local nopCommerce (WSL + Docker)
+- [x] Final exam 01: `exam-01.js` on local nopCommerce, all thresholds passed
