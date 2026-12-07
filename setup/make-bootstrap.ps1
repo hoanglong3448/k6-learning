@@ -1,5 +1,5 @@
-# Tao lai bootstrap.ps1 tu trang thai hien tai cua repo (cac file da commit).
-# Chay: powershell -ExecutionPolicy Bypass -File setup\make-bootstrap.ps1
+# Rebuild bootstrap.ps1 from the current state of the repo (tracked files only).
+# Run: powershell -ExecutionPolicy Bypass -File setup\make-bootstrap.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 Push-Location $root
@@ -22,6 +22,6 @@ try {
   [IO.File]::WriteAllText($target, $out, [Text.Encoding]::ASCII)
   Remove-Item $tmp -Recurse -Force
   Remove-Item $zip
-  Write-Host ("Da tao bootstrap.ps1 ({0} file, {1:N0} ky tu)" -f $files.Count, $out.Length)
+  Write-Host ("Created bootstrap.ps1 ({0} files, {1:N0} characters)" -f $files.Count, $out.Length)
   Write-Host ("SHA256: {0}" -f (Get-FileHash $target).Hash)
 } finally { Pop-Location }

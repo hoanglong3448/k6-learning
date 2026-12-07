@@ -1,17 +1,17 @@
 <#
   K6 Learning - bootstrap (snapshot __SNAPSHOT_DATE__)
-  Cai cong cu va tao lai repo K6-Learning tren may moi.
+  Installs the tools and recreates the K6-Learning repo on a new machine.
 
-  Chay trong PowerShell:
+  Run in PowerShell:
     Set-ExecutionPolicy -Scope Process Bypass
     .\bootstrap.ps1
 
-  Tuy chon:
-    -Path <thu muc>   noi tao repo (mac dinh: C:\K6-Learning)
-    -SkipInstall      khong cai cong cu
-    -SkipRepo         khong tao repo (dung khi da git clone)
+  Options:
+    -Path <folder>    where to create the repo (default: C:\K6-Learning)
+    -SkipInstall      don't install the tools
+    -SkipRepo         don't create the repo (use this after a git clone)
 
-  File nay chi dung chu khong dau de PowerShell nao cung doc dung.
+  This file uses plain ASCII so every PowerShell version reads it correctly.
 #>
 param(
   [string]$Path = 'C:\K6-Learning',
@@ -32,30 +32,30 @@ $packages = @(
   @{ Id = 'GrafanaLabs.k6Studio';       Name = 'k6 Studio' }
 )
 
-# ---------- 1. Cai cong cu ----------
+# ---------- 1. Install the tools ----------
 if (-not $SkipInstall) {
   if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
-    throw 'Khong tim thay winget. Cai "App Installer" tu Microsoft Store roi chay lai.'
+    throw 'winget not found. Install "App Installer" from the Microsoft Store, then run this again.'
   }
   foreach ($p in $packages) {
     winget list --id $p.Id --exact --accept-source-agreements *> $null
     if ($LASTEXITCODE -eq 0) {
-      Write-Host "[CO SAN]   $($p.Name)" -ForegroundColor Green
+      Write-Host "[FOUND]      $($p.Name)" -ForegroundColor Green
       continue
     }
-    Write-Host "[DANG CAI] $($p.Name)" -ForegroundColor Cyan
+    Write-Host "[INSTALLING] $($p.Name)" -ForegroundColor Cyan
     winget install --id $p.Id --exact --silent --accept-package-agreements --accept-source-agreements
     if ($LASTEXITCODE -ne 0) {
-      Write-Host "[LOI]      Khong cai duoc $($p.Name), hay cai tay." -ForegroundColor Yellow
+      Write-Host "[ERROR]      Could not install $($p.Name). Please install it by hand." -ForegroundColor Yellow
     }
   }
   Update-SessionPath
 }
 
-# ---------- 2. Tao lai repo ----------
+# ---------- 2. Recreate the repo ----------
 if (-not $SkipRepo) {
   if ((Test-Path $Path) -and (Get-ChildItem $Path -Force | Select-Object -First 1)) {
-    throw "Thu muc $Path da co du lieu. Dung -Path de chon thu muc khac."
+    throw "Folder $Path is not empty. Use -Path to pick another folder."
   }
   $b64 = @'
 __REPO_ZIP_BASE64__
@@ -64,7 +64,7 @@ __REPO_ZIP_BASE64__
   [IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String(($b64 -replace '\s', '')))
   Expand-Archive -Path $zip -DestinationPath $Path
   Remove-Item $zip
-  Write-Host "[OK] Da tao repo tai $Path" -ForegroundColor Green
+  Write-Host "[OK] Created the repo at $Path" -ForegroundColor Green
 
   if (Get-Command git -ErrorAction SilentlyContinue) {
     Push-Location $Path
@@ -72,25 +72,25 @@ __REPO_ZIP_BASE64__
     git add -A
     $email = git config --get user.email
     if ($email) {
-      git commit -q -m 'Khoi tao repo tu bootstrap (snapshot __SNAPSHOT_DATE__)'
-      Write-Host '[OK] Da tao commit dau tien' -ForegroundColor Green
+      git commit -q -m 'Create repo from bootstrap (snapshot __SNAPSHOT_DATE__)'
+      Write-Host '[OK] Created the first commit' -ForegroundColor Green
     } else {
-      Write-Host '[CAN LAM] Chua cau hinh git user. Chay git config --global user.name va user.email, roi commit.' -ForegroundColor Yellow
+      Write-Host '[TODO] git user is not set. Run git config --global user.name and user.email, then commit.' -ForegroundColor Yellow
     }
     Pop-Location
   } else {
-    Write-Host '[CAN LAM] Chua thay git trong PATH. Mo lai PowerShell roi chay git init trong repo.' -ForegroundColor Yellow
+    Write-Host '[TODO] git is not on PATH yet. Reopen PowerShell, then run git init in the repo.' -ForegroundColor Yellow
   }
 }
 
-# ---------- 3. Viec con lai ----------
+# ---------- 3. What is left ----------
 Write-Host ''
-Write-Host 'Viec con lai (lam tay):' -ForegroundColor Cyan
-Write-Host '  1. Dong va mo lai PowerShell / VS Code, roi chay "k6 version".'
-Write-Host '  2. (Khong bat buoc) Cai extension k6 cho VS Code: tim "k6" trong tab Extensions.'
-Write-Host '  3. (Khi hoc bai Cloud) Dang ky Grafana Cloud, roi chay "k6 cloud login".'
-Write-Host '  4. Mo GUIDE.md va bat dau tu Bai 1.'
-Write-Host '  5. (Chi khi lam Exam 01) Can WSL + Docker Desktop de chay nopCommerce: xem nopcommerce\README.md.'
+Write-Host 'What is left (by hand):' -ForegroundColor Cyan
+Write-Host '  1. Close and reopen PowerShell / VS Code, then run "k6 version".'
+Write-Host '  2. (Optional) Install the k6 extension for VS Code: search "k6" in the Extensions tab.'
+Write-Host '  3. (For the Cloud lesson) Sign up for Grafana Cloud, then run "k6 cloud login".'
+Write-Host '  4. Open GUIDE.md and start from Lesson 1.'
+Write-Host '  5. (Exam 01 only) nopCommerce needs WSL + Docker Desktop: see nopcommerce\README.md.'
 Write-Host ''
 $check = Join-Path $Path 'setup\check-tools.ps1'
 $ErrorActionPreference = 'Continue'
