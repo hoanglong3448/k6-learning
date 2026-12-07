@@ -1,6 +1,6 @@
 # K6 Learning
 
-Repo for self-studying k6 performance testing (22 lessons). **Status: all lessons and both final exams passed.**
+Repo for self-studying k6 performance testing (22 lessons). I have finished all lessons and passed both final exams.
 
 - Step-by-step guide: [GUIDE.md](GUIDE.md)
 - Self-study report: [REPORT.md](REPORT.md)

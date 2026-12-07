@@ -683,7 +683,7 @@ Ways to extract a dynamic value:
 
 ## Lesson 22: Final exams (required)
 
-The course ends with two required exams, done without help. `scripts/16-final.js` is a free practice mix; the exams below are what the course checks.
+The course ends with two required exams, done without help. `scripts/16-final.js` is free practice and does not count toward the course.
 
 ### Final exam 01: nopCommerce (local installation)
 
@@ -695,6 +695,8 @@ The course ends with two required exams, done without help. `scripts/16-final.js
 - Script: `scripts/exam-01.js`
 - Needs a local nopCommerce store: follow [nopcommerce/README.md](nopcommerce/README.md) (WSL + Docker Desktop).
 - Run: `k6 run -e BASE_URL=http://localhost:5000 scripts/exam-01.js`
+
+Open a few store pages before the run. Right after a restart the .NET app is still warming up, and my first run failed the login threshold with p(95) 5.94 s; the second run on the warm store got 203 ms.
 
 ### Final exam 02: test API site
 
@@ -715,7 +717,7 @@ The course site `test-api.k6.io` is shut down (it redirects to QuickPizza), so t
 - Script: `scripts/exam-02.js`
 - Run: `k6 run scripts/exam-02.js`
 
-**Lesson learned in exam 02:** QuickPizza runs several servers behind a load balancer, each with its own user store. The `AWSALB` cookie keeps a VU on one server, but k6 clears cookies after every iteration, so later iterations landed on servers that did not know the account (401 on ~75% of logins). Fix: `noCookiesReset: true`, and each VU registers its own account instead of `setup()`.
+My first exam 02 runs failed about 75% of logins with 401. QuickPizza runs several servers behind a load balancer, each with its own user store. The `AWSALB` cookie keeps a VU on one server, but k6 clears cookies after every iteration, so later iterations landed on servers that did not know the account. The script now sets `noCookiesReset: true`, and each VU registers its own account instead of using `setup()`.
 
 ## Progress checklist
 

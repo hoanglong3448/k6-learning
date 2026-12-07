@@ -1,6 +1,6 @@
 # Local nopCommerce for Final exam 01
 
-Final exam 01 must run against a **local** nopCommerce store. These steps install one with Docker.
+Final exam 01 must run against a nopCommerce store installed on your own machine. These steps set one up with Docker.
 
 ## 1. Install WSL and Docker Desktop (one time, needs admin + restart)
 
@@ -16,7 +16,7 @@ Restart Windows, then (normal PowerShell):
 winget install --id Docker.DockerDesktop -e
 ```
 
-Start **Docker Desktop** from the Start menu and wait until it says *Engine running*. Check:
+Start Docker Desktop from the Start menu and wait until it says *Engine running*. Check:
 
 ```powershell
 docker version
@@ -35,8 +35,8 @@ Open http://localhost:5000. The first visit shows the install wizard:
 | Field | Value |
 |---|---|
 | Admin email / password | anything you like (local only) |
-| Create sample data | **checked** (the exam needs products) |
-| Database | **Microsoft SQL Server** |
+| Create sample data | checked (the exam needs products) |
+| Database | Microsoft SQL Server |
 | Server name | `nop_db` |
 | Database name | `nopcommerce` |
 | SQL authentication | username `sa`, password `Nop_local_Passw0rd` |
@@ -46,8 +46,8 @@ Click **Install** and wait about a minute. The app restarts itself after the ins
 (the compose file has `restart: unless-stopped`); refresh until the store home page appears.
 If it keeps showing the install page, run `docker restart nopcommerce-nop_web-1`.
 
-Why SQL Server: with PostgreSQL the install failed with `type "citext" does not exist`,
-even after creating the extension.
+I first tried PostgreSQL, but the install failed with `type "citext" does not exist`
+even after I created the extension, so the compose file uses SQL Server.
 
 ## 3. Run the exam
 
@@ -70,7 +70,7 @@ docker compose -f nopcommerce/docker-compose.yml down -v    # delete data too
 
 ## 5. Clean up the machine (optional)
 
-Docker and WSL are only needed for exam 01. After the exam passed they were removed like this:
+Docker and WSL are only needed for exam 01. After the exam passed I removed them with:
 
 ```powershell
 docker compose -f nopcommerce/docker-compose.yml down -v

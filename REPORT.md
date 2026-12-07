@@ -13,8 +13,8 @@ Final exam status:
 
 | Exam | Status | Result |
 |---|---|---|
-| Exam 02: register users, then log in, create a record and log out at 5 iterations/s for 30 s | **Passed** | 770 of 770 checks, 6 of 6 thresholds, 0% errors, 0 dropped iterations |
-| Exam 01: register users on a local nopCommerce store (ramp 10 s, 1 min load, ramp down 10 s), plus 10 shoppers who log in, browse and add to cart, 5 iterations each | **Passed** | 914 of 914 checks, 6 of 6 thresholds, 0% errors, 50 shopper iterations, 309 registrations, login p(95) 203 ms |
+| Exam 02: register users, then log in, create a record and log out at 5 iterations/s for 30 s | Passed | 770 of 770 checks, 6 of 6 thresholds, 0% errors, 0 dropped iterations |
+| Exam 01: register users on a local nopCommerce store (ramp 10 s, 1 min load, ramp down 10 s), plus 10 shoppers who log in, browse and add to cart, 5 iterations each | Passed | 914 of 914 checks, 6 of 6 thresholds, 0% errors, 50 shopper iterations, 309 registrations, login p(95) 203 ms |
 
 I also wrote a free practice script (`16-final.js`). Two user groups run in parallel, test data comes from a file, the token and pizza id are passed between requests, and thresholds decide pass or fail. It finished with 198 of 198 checks and 4 of 4 thresholds passing.
 
@@ -72,10 +72,10 @@ Smoke, load, stress, spike and soak tests differ only in their stages or executo
 | A "response time under 500 ms" check failed on the first request (574 ms) | The first request pays for the TLS handshake. Time limits work better as a p(95) threshold over many requests than as a check on one request |
 | k6 Studio generated a script with 20 VUs for 5 minutes 30 seconds | Reduced it to 5 VUs because QuickPizza is a public site. Generated load settings always need a review |
 | The recorded script contained a hard-coded token, and the recording included a WebSocket connection | k6 Studio left the WebSocket out of the HTTP script. On a real system the hard-coded token should be replaced with correlation |
-| Exam 02: about 75% of logins failed with 401 although a single-user debug run worked | QuickPizza runs several servers behind a load balancer, each with its own user store, and the `AWSALB` cookie keeps a client on one server. k6 clears cookies after every iteration, so later iterations reached servers that did not know the account. I fixed it with `noCookiesReset: true` and by having each VU register its own account instead of using `setup()`. Lesson: a 1-VU debug run can hide problems that only show up across iterations and VUs |
+| Exam 02: the exam site `test-api.k6.io` has been shut down | Mapped each exam step to the matching QuickPizza endpoint (register, token login, create a rating as the new record, token logout) |
+| Exam 02: about 75% of logins failed with 401 although a single-user debug run worked | QuickPizza runs several servers behind a load balancer, each with its own user store, and the `AWSALB` cookie keeps a client on one server. k6 clears cookies after every iteration, so later iterations reached servers that did not know the account. I fixed it with `noCookiesReset: true` and by having each VU register its own account instead of using `setup()`. My 1-VU debug run had passed because the problem only appeared across iterations and VUs |
 | Exam 01: the nopCommerce install failed on PostgreSQL (`type "citext" does not exist`) | Switched the local database to SQL Server, which is what nopCommerce's own Docker setup uses. After the install wizard the app stops itself, so the container needs `restart: unless-stopped` |
-| Exam 01: the first run failed only the login threshold, p(95) 5.94 s with a median of 109 ms | The store had just restarted, and 10 users logged in during the first second while .NET was still warming up. On a warm store login p(95) was 203 ms. Lesson: warm up the system, or leave the warm-up out of the thresholds, before judging response times. The cold run is kept in `results/exam-01-cold-start.log` |
-| The exam site `test-api.k6.io` has been shut down | Mapped each exam step to the matching QuickPizza endpoint (register, token login, create a rating as the new record, token logout) |
+| Exam 01: the first run failed only the login threshold, p(95) 5.94 s with a median of 109 ms | The store had just restarted, and 10 users logged in during the first second while .NET was still warming up. On a warm store login p(95) was 203 ms. Next time I will warm the system up, or keep the warm-up out of the thresholds, before judging response times. The cold run is in `results/exam-01-cold-start.log` |
 | I first used the wrong kind of token to log in to Grafana Cloud | k6 needs a Personal token, which is separate from the access policy tokens other Grafana products use. Tokens stay out of git |
 
 ## Applying this to our projects
