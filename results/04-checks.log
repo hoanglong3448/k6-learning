@@ -1,0 +1,31 @@
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 3      1.401508/s
+    checks_succeeded...: 66.66% 2 out of 3
+    checks_failed......: 33.33% 1 out of 3
+
+    ✓ status is 200
+    ✗ response time < 500ms
+      ↳  0% — ✓ 0 / ✗ 1
+    ✓ has pizza names
+
+    HTTP
+    http_req_duration..............: avg=574.84ms min=574.84ms med=574.84ms max=574.84ms p(90)=574.84ms p(95)=574.84ms
+      { expected_response:true }...: avg=574.84ms min=574.84ms med=574.84ms max=574.84ms p(90)=574.84ms p(95)=574.84ms
+    http_req_failed................: 0.00%  0 out of 1
+    http_reqs......................: 1      0.467169/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.14s    min=2.14s    med=2.14s    max=2.14s    p(90)=2.14s    p(95)=2.14s   
+    iterations.....................: 1      0.467169/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 4.7 kB 2.2 kB/s
+    data_sent......................: 1.8 kB 838 B/s
+
+
+

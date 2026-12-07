@@ -1,0 +1,48 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.95' rate=100.00%
+
+    http_req_duration{group:::02_Get_Pizza}
+    ✓ 'p(95)<1000' p(95)=394.67ms
+
+    http_req_duration{scenario:browse}
+    ✓ 'p(95)<800' p(95)=323.5ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 198     5.520245/s
+    checks_succeeded...: 100.00% 198 out of 198
+    checks_failed......: 0.00%   0 out of 198
+
+    ✓ quotes 200
+    ✓ login 200
+    ✓ pizza 200
+    ✓ rating created
+
+    HTTP
+    http_req_duration..............: avg=281.84ms min=237.65ms med=270ms    max=640.03ms p(90)=336.34ms p(95)=363.76ms
+      { expected_response:true }...: avg=281.84ms min=237.65ms med=270ms    max=640.03ms p(90)=336.34ms p(95)=363.76ms
+      { group:::02_Get_Pizza }.....: avg=330.68ms min=260.01ms med=326.32ms max=640.03ms p(90)=366.96ms p(95)=394.67ms
+      { scenario:browse }..........: avg=259.95ms min=237.65ms med=245.39ms max=403.78ms p(90)=308.11ms p(95)=323.5ms 
+    http_req_failed................: 0.00%  0 out of 198
+    http_reqs......................: 198    5.520245/s
+
+    EXECUTION
+    iteration_duration.............: avg=987.05ms min=237.65ms med=314.61ms max=2.46s    p(90)=1.91s    p(95)=2s      
+    iterations.....................: 106    2.955283/s
+    vus............................: 1      min=1        max=3
+    vus_max........................: 5      min=5        max=5
+
+    NETWORK
+    data_received..................: 172 kB 4.8 kB/s
+    data_sent......................: 52 kB  1.5 kB/s
+
+
+

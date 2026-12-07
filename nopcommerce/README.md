@@ -1,0 +1,64 @@
+# Local nopCommerce for Final exam 01
+
+Final exam 01 must run against a **local** nopCommerce store. These steps install one with Docker.
+
+## 1. Install WSL and Docker Desktop (one time, needs admin + restart)
+
+Open **PowerShell as Administrator**:
+
+```powershell
+wsl --install
+```
+
+Restart Windows, then (normal PowerShell):
+
+```powershell
+winget install --id Docker.DockerDesktop -e
+```
+
+Start **Docker Desktop** from the Start menu and wait until it says *Engine running*. Check:
+
+```powershell
+docker version
+```
+
+## 2. Start nopCommerce
+
+From the repo root:
+
+```powershell
+docker compose -f nopcommerce/docker-compose.yml up -d
+```
+
+Open http://localhost:5000. The first visit shows the install wizard:
+
+| Field | Value |
+|---|---|
+| Admin email / password | anything you like (local only) |
+| Create sample data | **checked** (the exam needs products) |
+| Database | **PostgreSQL** |
+| Server name | `nop_db` |
+| Database name | `nopcommerce` |
+| Username / password | `nop` / `nop_local_pw` |
+| Create database if it doesn't exist | checked |
+
+Click **Install** and wait a few minutes until the store home page appears.
+
+If the page does not load, check the container port with `docker ps` and the logs with
+`docker compose -f nopcommerce/docker-compose.yml logs nop_web`.
+
+## 3. Run the exam
+
+```powershell
+$env:K6_WEB_DASHBOARD="true"; $env:K6_WEB_DASHBOARD_EXPORT="results/exam-01-report.html"
+k6 run -e BASE_URL=http://localhost:5000 scripts/exam-01.js 2>&1 | Tee-Object results/exam-01.log
+```
+
+Expected: all thresholds ✓, exit code 0, `iterations{scenario:shopping_users}` = 50.
+
+## 4. Stop
+
+```powershell
+docker compose -f nopcommerce/docker-compose.yml down       # keep data
+docker compose -f nopcommerce/docker-compose.yml down -v    # delete data too
+```

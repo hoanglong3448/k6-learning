@@ -1,0 +1,32 @@
+time="2026-12-06T13:44:23+07:00" level=info msg="Logging in as default" source=console
+time="2026-12-06T13:44:23+07:00" level=info msg="Logging in as default" source=console
+time="2026-12-06T13:44:24+07:00" level=info msg="Logging in as default" source=console
+time="2026-12-06T13:44:24+07:00" level=info msg="Logging in as default" source=console
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4       3.954351/s
+    checks_succeeded...: 100.00% 4 out of 4
+    checks_failed......: 0.00%   0 out of 4
+
+    ✓ login 200
+
+    HTTP
+    http_req_duration..............: avg=251.83ms min=244.46ms med=251.39ms max=260.08ms p(90)=259.36ms p(95)=259.72ms
+      { expected_response:true }...: avg=251.83ms min=244.46ms med=251.39ms max=260.08ms p(90)=259.36ms p(95)=259.72ms
+    http_req_failed................: 0.00%  0 out of 4
+    http_reqs......................: 4      3.954351/s
+
+    EXECUTION
+    iteration_duration.............: avg=505.49ms min=257.7ms  med=505.21ms max=753.84ms p(90)=752.79ms p(95)=753.31ms
+    iterations.....................: 4      3.954351/s
+    vus............................: 2      min=2      max=2
+    vus_max........................: 2      min=2      max=2
+
+    NETWORK
+    data_received..................: 9.9 kB 9.8 kB/s
+    data_sent......................: 4.0 kB 4.0 kB/s
+
+
+

@@ -2,8 +2,9 @@
 
 Repo for self-studying k6 performance testing (22 lessons).
 
-- Step-by-step guide (Vietnamese): [GUIDE.md](GUIDE.md)
-- New machine setup (auto-install tools + recreate repo): [SETUP.md](SETUP.md)
+- Step-by-step guide: [GUIDE.md](GUIDE.md)
+- Final exams: `scripts/exam-01.js` (local nopCommerce, see [nopcommerce/README.md](nopcommerce/README.md)) and `scripts/exam-02.js`
+- Self-study report: [REPORT.md](REPORT.md)
 - Practice target: https://quickpizza.grafana.com (Grafana's public demo app)
 
 ## Layout

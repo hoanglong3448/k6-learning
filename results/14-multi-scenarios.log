@@ -1,0 +1,29 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:browsers}
+    ✓ 'p(95)<1000' p(95)=333.17ms
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=261.62ms min=240.84ms med=247.64ms max=382.93ms p(90)=298.66ms p(95)=331.81ms
+      { expected_response:true }...: avg=261.62ms min=240.84ms med=247.64ms max=382.93ms p(90)=298.66ms p(95)=331.81ms
+      { scenario:browsers }........: avg=263.34ms min=240.84ms med=247.66ms max=382.93ms p(90)=318.95ms p(95)=333.17ms
+    http_req_failed................: 0.00%  0 out of 81
+    http_reqs......................: 81     2.616939/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.3s     min=1.24s    med=1.25s    max=2.16s    p(90)=1.33s    p(95)=1.76s   
+    iterations.....................: 81     2.616939/s
+    vus............................: 3      min=3       max=5
+    vus_max........................: 5      min=5       max=5
+
+    NETWORK
+    data_received..................: 267 kB 8.6 kB/s
+    data_sent......................: 13 kB  417 B/s
+
+
+

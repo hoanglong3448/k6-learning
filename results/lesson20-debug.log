@@ -1,0 +1,54 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/11-modules.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+time="2026-12-06T13:48:47+07:00" level=info msg="Request:\nPOST /api/users/token/login HTTP/1.1\nHost: quickpizza.grafana.com\nUser-Agent: Grafana k6/2.4.0\nContent-Length: 44\nContent-Type: application/json\nAccept-Encoding: gzip\n\n{\"username\":\"default\",\"password\":\"12345678\"}\n" group= iter=0 request_id=e6effd37-65d0-4d63-86df-7221fe68b563 scenario=default source=http-debug vu=1
+time="2026-12-06T13:48:48+07:00" level=info msg="Response:\nHTTP/2.0 200 OK\nContent-Length: 29\nContent-Type: application/json\nDate: Sun, 06 Dec 2026 06:48:48 GMT\nSet-Cookie: AWSALB=QkL2XD1ITaewFXXhnaiL2SGGgsfzlkL/C5lDW4eBFb8GpKjQDMpMkrUD5hr5FrlusvQZpGKM/KouWrRSxL/d4fbSYCKt2vr31j2APMXI/qFLmTaO9KmM4xScebMm; Expires=Sun, 13 Dec 2026 06:48:48 GMT; Path=/\nSet-Cookie: AWSALBCORS=QkL2XD1ITaewFXXhnaiL2SGGgsfzlkL/C5lDW4eBFb8GpKjQDMpMkrUD5hr5FrlusvQZpGKM/KouWrRSxL/d4fbSYCKt2vr31j2APMXI/qFLmTaO9KmM4xScebMm; Expires=Sun, 13 Dec 2026 06:48:48 GMT; Path=/; SameSite=None; Secure\nVary: Origin\n\n{\"token\":\"abcdef0123456789\"}\n\n" group= iter=0 request_id=e6effd37-65d0-4d63-86df-7221fe68b563 scenario=default source=http-debug vu=1
+time="2026-12-06T13:48:48+07:00" level=info msg="Request:\nGET /api/tools HTTP/1.1\nHost: quickpizza.grafana.com\nUser-Agent: Grafana k6/2.4.0\nAuthorization: Token abcdef0123456789\nCookie: AWSALB=QkL2XD1ITaewFXXhnaiL2SGGgsfzlkL/C5lDW4eBFb8GpKjQDMpMkrUD5hr5FrlusvQZpGKM/KouWrRSxL/d4fbSYCKt2vr31j2APMXI/qFLmTaO9KmM4xScebMm; AWSALBCORS=QkL2XD1ITaewFXXhnaiL2SGGgsfzlkL/C5lDW4eBFb8GpKjQDMpMkrUD5hr5FrlusvQZpGKM/KouWrRSxL/d4fbSYCKt2vr31j2APMXI/qFLmTaO9KmM4xScebMm\nAccept-Encoding: gzip\n\n\n" group= iter=0 request_id=a1a719c4-b20a-40fa-b3d7-8ea015f8d2b0 scenario=default source=http-debug vu=1
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/1 shared iters
+time="2026-12-06T13:48:48+07:00" level=info msg="Response:\nHTTP/2.0 200 OK\nContent-Length: 46\nContent-Type: application/json\nDate: Sun, 06 Dec 2026 06:48:48 GMT\nSet-Cookie: AWSALB=Oxy8xfmlP0+9Nbq7DHLsYEiyXPwfJPK9KiQwxt45p69AZbKrt9RtJO1FxIOwSFuVfKFZGEb2B39jUSUhcSDN+1kD5duAP1wlPSWgVTgYyL7e3DN8V4PdNMeVWl2f; Expires=Sun, 13 Dec 2026 06:48:48 GMT; Path=/\nSet-Cookie: AWSALBCORS=Oxy8xfmlP0+9Nbq7DHLsYEiyXPwfJPK9KiQwxt45p69AZbKrt9RtJO1FxIOwSFuVfKFZGEb2B39jUSUhcSDN+1kD5duAP1wlPSWgVTgYyL7e3DN8V4PdNMeVWl2f; Expires=Sun, 13 Dec 2026 06:48:48 GMT; Path=/; SameSite=None; Secure\nVary: Origin\n\n{\"tools\":[\"Knife\",\"Pizza cutter\",\"Scissors\"]}\n\n" group= iter=0 request_id=a1a719c4-b20a-40fa-b3d7-8ea015f8d2b0 scenario=default source=http-debug vu=1
+time="2026-12-06T13:48:48+07:00" level=info msg="{\"tools\":[\"Knife\",\"Pizza cutter\",\"Scissors\"]}\n" source=console
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1       0.879255/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ login 200
+
+    HTTP
+    http_req_duration..............: avg=288.75ms min=252.17ms med=288.75ms max=325.34ms p(90)=318.02ms p(95)=321.68ms
+      { expected_response:true }...: avg=288.75ms min=252.17ms med=288.75ms max=325.34ms p(90)=318.02ms p(95)=321.68ms
+    http_req_failed................: 0.00%  0 out of 2
+    http_reqs......................: 2      1.75851/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.13s    min=1.13s    med=1.13s    max=1.13s    p(90)=1.13s    p(95)=1.13s   
+    iterations.....................: 1      0.879255/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 5.0 kB 4.4 kB/s
+    data_sent......................: 2.2 kB 1.9 kB/s
+
+
+
+
+running (00m01.1s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m01.1s/10m0s  1/1 shared iters

@@ -1,6 +1,11 @@
 # Test outputs (reports, json results)
 results/*
 !results/.gitkeep
+# keep run logs and HTML reports as evidence; raw JSON output stays local
+!results/*.log
+!results/*.html
+# shows the personal Grafana Cloud stack URL
+results/cloud-*.log
 
 # Secrets / local env
 .env

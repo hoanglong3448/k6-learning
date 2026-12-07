@@ -1,0 +1,20 @@
+time="2026-12-06T13:44:25+07:00" level=info msg="VU 3 uses row-2" source=console
+time="2026-12-06T13:44:25+07:00" level=info msg="VU 2 uses row-1" source=console
+time="2026-12-06T13:44:25+07:00" level=info msg="VU 1 uses row-3" source=console
+time="2026-12-06T13:44:25+07:00" level=info msg="VU 3 uses row-4" source=console
+time="2026-12-06T13:44:25+07:00" level=info msg="VU 1 uses row-6" source=console
+time="2026-12-06T13:44:25+07:00" level=info msg="VU 2 uses row-5" source=console
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=696.26µs min=0s med=871.1µs max=1.21ms p(90)=1.21ms p(95)=1.21ms
+    iterations...........: 6   3443.921479/s
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+

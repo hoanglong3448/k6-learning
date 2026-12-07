@@ -1,0 +1,40 @@
+time="2026-12-06T13:44:28+07:00" level=info msg="1. init" source=console
+time="2026-12-06T13:44:28+07:00" level=info msg="1. init" source=console
+time="2026-12-06T13:44:28+07:00" level=info msg="1. init" source=console
+time="2026-12-06T13:44:28+07:00" level=info msg="1. init" source=console
+time="2026-12-06T13:44:28+07:00" level=info msg="2. setup - runs once" source=console
+time="2026-12-06T13:44:29+07:00" level=info msg="3. default - every iteration" source=console
+time="2026-12-06T13:44:29+07:00" level=info msg="3. default - every iteration" source=console
+time="2026-12-06T13:44:30+07:00" level=info msg="3. default - every iteration" source=console
+time="2026-12-06T13:44:30+07:00" level=info msg="3. default - every iteration" source=console
+time="2026-12-06T13:44:30+07:00" level=info msg="1. init" source=console
+time="2026-12-06T13:44:30+07:00" level=info msg="4. teardown - runs once" source=console
+time="2026-12-06T13:44:30+07:00" level=info msg="1. init" source=console
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1       0.548194/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ login 200
+
+    HTTP
+    http_req_duration..............: avg=250.13ms min=247.43ms med=249.7ms  max=254.11ms p(90)=253.26ms p(95)=253.69ms
+      { expected_response:true }...: avg=250.13ms min=247.43ms med=249.7ms  max=254.11ms p(90)=253.26ms p(95)=253.69ms
+    http_req_failed................: 0.00%  0 out of 5
+    http_reqs......................: 5      2.740969/s
+
+    EXECUTION
+    iteration_duration.............: avg=520.71ms min=287.34ms med=520.71ms max=754.07ms p(90)=754.07ms p(95)=754.07ms
+    iterations.....................: 4      2.192775/s
+    vus............................: 2      min=2      max=2
+    vus_max........................: 2      min=2      max=2
+
+    NETWORK
+    data_received..................: 22 kB  12 kB/s
+    data_sent......................: 5.6 kB 3.1 kB/s
+
+
+
