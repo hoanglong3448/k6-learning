@@ -1,27 +1,46 @@
-time="2026-12-06T13:44:26+07:00" level=info msg="Tested against https://quickpizza.grafana.com" source=console
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/10-env.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations for each of 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+time="2026-12-07T11:11:09+07:00" level=info msg="Tested against https://quickpizza.grafana.com" source=console
+time="2026-12-07T11:11:09+07:00" level=info msg="MESSAGE: for test hihi" source=console
 
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 1       1.241206/s
+    checks_total.......: 1       1.355382/s
     checks_succeeded...: 100.00% 1 out of 1
     checks_failed......: 0.00%   0 out of 1
 
     ✓ status is 200
 
     HTTP
-    http_req_duration..............: avg=240.66ms min=240.66ms med=240.66ms max=240.66ms p(90)=240.66ms p(95)=240.66ms
-      { expected_response:true }...: avg=240.66ms min=240.66ms med=240.66ms max=240.66ms p(90)=240.66ms p(95)=240.66ms
+    http_req_duration..............: avg=236.36ms min=236.36ms med=236.36ms max=236.36ms p(90)=236.36ms p(95)=236.36ms
+      { expected_response:true }...: avg=236.36ms min=236.36ms med=236.36ms max=236.36ms p(90)=236.36ms p(95)=236.36ms
     http_req_failed................: 0.00%  0 out of 1
-    http_reqs......................: 1      1.241206/s
+    http_reqs......................: 1      1.355382/s
 
     EXECUTION
-    iteration_duration.............: avg=805.14ms min=805.14ms med=805.14ms max=805.14ms p(90)=805.14ms p(95)=805.14ms
-    iterations.....................: 1      1.241206/s
+    iteration_duration.............: avg=737.79ms min=737.79ms med=737.79ms max=737.79ms p(90)=737.79ms p(95)=737.79ms
+    iterations.....................: 1      1.355382/s
 
     NETWORK
-    data_received..................: 4.7 kB 5.8 kB/s
-    data_sent......................: 1.8 kB 2.2 kB/s
+    data_received..................: 4.7 kB 6.3 kB/s
+    data_sent......................: 1.8 kB 2.4 kB/s
 
 
 
+
+running (00m00.7s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.7s/10m0s  1/1 iters, 1 per VU

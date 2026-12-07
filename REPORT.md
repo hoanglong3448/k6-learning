@@ -7,7 +7,7 @@ Repository: `K6-Learning`
 
 I finished all 22 lessons of a k6 course, including the two required final exams. The lessons go from installation and a first script to correlation, scenarios and Grafana Cloud.
 
-I wrote 21 k6 scripts. The lesson scripts and Exam 02 ran against QuickPizza, Grafana's public demo app, and Exam 01 ran against a nopCommerce store I set up locally in Docker. Every run passed its checks and thresholds with 0% failed requests. The one exception is a script that fails a threshold on purpose to show exit code 99.
+I wrote 27 k6 scripts. The lesson scripts and Exam 02 ran against QuickPizza, Grafana's public demo app, and Exam 01 ran against a nopCommerce store I set up locally in Docker. Every run passed its checks and thresholds with 0% failed requests. The exceptions are a few scripts that fail a check or threshold on purpose, to show what a failure and exit code 99 look like.
 
 Final exam status:
 
@@ -38,7 +38,7 @@ I can now write a load test for one of our REST APIs and run it in a CI/CD pipel
 | Load shapes | 6 | Ramp up, hold and ramp down; a spike test from 1 to 10 VUs | Passed |
 | Cloud | 7, 10 | Logged in to Grafana Cloud and ran tests there | Cloud threshold test passed (exit code 0) |
 | Recording | 8 | Recorded a session in k6 Studio and adjusted the generated script | 304 of 304 checks passed |
-| Validation | 9-11 | `check`, `threshold`, `group`, and thresholds per group | A failed threshold returns exit code 99, which can stop a CI build |
+| Validation | 9-11 | `check`, `threshold`, `group`, thresholds per group on `group_duration`, and `http.batch` | A failed threshold returns exit code 99, which can stop a CI build. Three requests sent with `http.batch` took 230 ms, against 1.21 s one after another |
 | Test data | 12-15 | Data from JSON and CSV files, unique rows per iteration, environment variables | Each data row was used exactly once |
 | Code structure | 16-17 | A shared module (`lib/auth.js`) and the init, setup, default and teardown stages | Passed |
 | Load control | 18-19 | Executors driven by VU count or by request rate; several scenarios at once | Exactly 150 iterations for a target of 5 req/s over 30 s |
@@ -76,6 +76,7 @@ Smoke, load, stress, spike and soak tests differ only in their stages or executo
 | Exam 02: about 75% of logins failed with 401 although a single-user debug run worked | QuickPizza runs several servers behind a load balancer, each with its own user store, and the `AWSALB` cookie keeps a client on one server. k6 clears cookies after every iteration, so later iterations reached servers that did not know the account. I fixed it with `noCookiesReset: true` and by having each VU register its own account instead of using `setup()`. My 1-VU debug run had passed because the problem only appeared across iterations and VUs |
 | Exam 01: the nopCommerce install failed on PostgreSQL (`type "citext" does not exist`) | Switched the local database to SQL Server, which is what nopCommerce's own Docker setup uses. After the install wizard the app stops itself, so the container needs `restart: unless-stopped` |
 | Exam 01: the first run failed only the login threshold, p(95) 5.94 s with a median of 109 ms | The store had just restarted, and 10 users logged in during the first second while .NET was still warming up. On a warm store login p(95) was 203 ms. Next time I will warm the system up, or keep the warm-up out of the thresholds, before judging response times. The cold run is in `results/exam-01-cold-start.log` |
+| After finishing, I went back through all the course videos and compared them with my scripts | I added what I had skipped: `http.batch`, a JSON file wrapped in an object, looping over CSV rows, passing several `-e` variables, the three kinds of import, and pulling values out of HTML with `html().find()` and `findBetween`. The video's `externally-controlled` executor and the `k6 scale`/`pause`/`resume` commands no longer exist in k6 v2.4, so I couldn't repeat that part |
 | I first used the wrong kind of token to log in to Grafana Cloud | k6 needs a Personal token, which is separate from the access policy tokens other Grafana products use. Tokens stay out of git |
 
 ## Applying this to our projects

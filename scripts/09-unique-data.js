@@ -1,22 +1,25 @@
+import http from 'k6/http';
 import { SharedArray } from 'k6/data';
 import exec from 'k6/execution';
 
-const items = new SharedArray('items', () => [
-  'row-1', 'row-2', 'row-3', 'row-4', 'row-5', 'row-6',
-]);
+const users = new SharedArray('users', function () {
+  return JSON.parse(open('../data/users-object.json')).users;
+});
 
 export const options = {
   scenarios: {
-    unique: {
+    'use-all-the-data': {
       executor: 'shared-iterations',
-      vus: 3,
-      iterations: items.length, // one iteration per data row
+      vus: 4,
+      iterations: 16, // must be <= users.length, or the last rows are undefined
+      maxDuration: '1h',
     },
   },
 };
 
 export default function () {
-  // iterationInTest is unique across ALL VUs: 0, 1, 2, ...
-  const row = items[exec.scenario.iterationInTest];
-  console.log(`VU ${exec.vu.idInTest} uses ${row}`);
+  // iterationInTest is unique across ALL VUs (0, 1, 2, ...), also in the cloud
+  const user = users[exec.scenario.iterationInTest];
+  console.log(`VU ${exec.vu.idInTest}: ${JSON.stringify(user)}`);
+  http.get('https://quickpizza.grafana.com/');
 }

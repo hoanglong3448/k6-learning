@@ -1,0 +1,46 @@
+﻿
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/01-first-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 20 iterations shared among 10 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 10/10 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 10 VUs  00m01.0s/10m0s  00/20 shared iters
+
+running (00m02.0s), 10/10 VUs, 10 complete and 0 interrupted iterations
+default   [  50% ] 10 VUs  00m02.0s/10m0s  10/20 shared iters
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=229.65ms min=223.3ms med=228.79ms max=236.22ms p(90)=235.31ms p(95)=235.93ms
+      { expected_response:true }...: avg=229.65ms min=223.3ms med=228.79ms max=236.22ms p(90)=235.31ms p(95)=235.93ms
+    http_req_failed................: 0.00%  0 out of 20
+    http_reqs......................: 20     6.743542/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.47s    min=1.22s   med=1.47s    max=1.72s    p(90)=1.72s    p(95)=1.72s   
+    iterations.....................: 20     6.743542/s
+    vus............................: 10     min=10      max=10
+    vus_max........................: 10     min=10      max=10
+
+    NETWORK
+    data_received..................: 107 kB 36 kB/s
+    data_sent......................: 19 kB  6.3 kB/s
+
+
+
+
+running (00m03.0s), 00/10 VUs, 20 complete and 0 interrupted iterations
+default ✓ [ 100% ] 10 VUs  00m03.0s/10m0s  20/20 shared iters

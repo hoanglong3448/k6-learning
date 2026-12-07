@@ -1,0 +1,64 @@
+time="2026-12-07T11:11:49+07:00" level=info msg="1. init" source=console
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: 12-lifecycle.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 5 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+time="2026-12-07T11:11:49+07:00" level=info msg="1. init" source=console
+time="2026-12-07T11:11:49+07:00" level=info msg="1. init" source=console
+time="2026-12-07T11:11:49+07:00" level=info msg="2. setup - runs once" source=console
+time="2026-12-07T11:11:50+07:00" level=info msg="3. default - every iteration" source=console
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m00.2s/10m0s  0/5 shared iters
+time="2026-12-07T11:11:50+07:00" level=info msg="3. default - every iteration" source=console
+time="2026-12-07T11:11:51+07:00" level=info msg="3. default - every iteration" source=console
+time="2026-12-07T11:11:51+07:00" level=info msg="3. default - every iteration" source=console
+
+running (00m02.0s), 1/1 VUs, 3 complete and 0 interrupted iterations
+default   [  60% ] 1 VUs  00m01.2s/10m0s  3/5 shared iters
+time="2026-12-07T11:11:51+07:00" level=info msg="3. default - every iteration" source=console
+time="2026-12-07T11:11:51+07:00" level=info msg="1. init" source=console
+time="2026-12-07T11:11:51+07:00" level=info msg="4. teardown - runs once" source=console
+time="2026-12-07T11:11:51+07:00" level=info msg="1. init" source=console
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1       0.403368/s
+    checks_succeeded...: 100.00% 1 out of 1
+    checks_failed......: 0.00%   0 out of 1
+
+    ✓ login 200
+
+    HTTP
+    http_req_duration..............: avg=237.29ms min=228.18ms med=235.45ms max=248.36ms p(90)=245.37ms p(95)=246.86ms
+      { expected_response:true }...: avg=237.29ms min=228.18ms med=235.45ms max=248.36ms p(90)=245.37ms p(95)=246.86ms
+    http_req_failed................: 0.00%  0 out of 6
+    http_reqs......................: 6      2.420205/s
+
+    EXECUTION
+    iteration_duration.............: avg=334.84ms min=228.18ms med=242.38ms max=711.73ms p(90)=529.27ms p(95)=620.5ms 
+    iterations.....................: 5      2.016838/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 20 kB  8.2 kB/s
+    data_sent......................: 3.9 kB 1.6 kB/s
+
+
+
+
+running (00m02.5s), 0/1 VUs, 5 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m01.7s/10m0s  5/5 shared iters

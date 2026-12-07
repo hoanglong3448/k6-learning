@@ -1,0 +1,84 @@
+{
+  "users": [
+    {
+      "username": "user01",
+      "password": "pass01"
+    },
+    {
+      "username": "user02",
+      "password": "pass02"
+    },
+    {
+      "username": "user03",
+      "password": "pass03"
+    },
+    {
+      "username": "user04",
+      "password": "pass04"
+    },
+    {
+      "username": "user05",
+      "password": "pass05"
+    },
+    {
+      "username": "user06",
+      "password": "pass06"
+    },
+    {
+      "username": "user07",
+      "password": "pass07"
+    },
+    {
+      "username": "user08",
+      "password": "pass08"
+    },
+    {
+      "username": "user09",
+      "password": "pass09"
+    },
+    {
+      "username": "user10",
+      "password": "pass10"
+    },
+    {
+      "username": "user11",
+      "password": "pass11"
+    },
+    {
+      "username": "user12",
+      "password": "pass12"
+    },
+    {
+      "username": "user13",
+      "password": "pass13"
+    },
+    {
+      "username": "user14",
+      "password": "pass14"
+    },
+    {
+      "username": "user15",
+      "password": "pass15"
+    },
+    {
+      "username": "user16",
+      "password": "pass16"
+    },
+    {
+      "username": "user17",
+      "password": "pass17"
+    },
+    {
+      "username": "user18",
+      "password": "pass18"
+    },
+    {
+      "username": "user19",
+      "password": "pass19"
+    },
+    {
+      "username": "user20",
+      "password": "pass20"
+    }
+  ]
+}

@@ -1,20 +1,59 @@
-time="2026-12-06T13:44:25+07:00" level=info msg="VU 3 uses row-2" source=console
-time="2026-12-06T13:44:25+07:00" level=info msg="VU 2 uses row-1" source=console
-time="2026-12-06T13:44:25+07:00" level=info msg="VU 1 uses row-3" source=console
-time="2026-12-06T13:44:25+07:00" level=info msg="VU 3 uses row-4" source=console
-time="2026-12-06T13:44:25+07:00" level=info msg="VU 1 uses row-6" source=console
-time="2026-12-06T13:44:25+07:00" level=info msg="VU 2 uses row-5" source=console
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/09-unique-data.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 4 max VUs, 1h0m30s max duration (incl. graceful stop):
+              * use-all-the-data: 16 iterations shared among 4 VUs (maxDuration: 1h0m0s, gracefulStop: 30s)
+
+time="2026-12-07T11:10:47+07:00" level=info msg="VU 2: {\"username\":\"user01\",\"password\":\"pass01\"}" source=console
+time="2026-12-07T11:10:47+07:00" level=info msg="VU 3: {\"username\":\"user04\",\"password\":\"pass04\"}" source=console
+time="2026-12-07T11:10:47+07:00" level=info msg="VU 4: {\"username\":\"user03\",\"password\":\"pass03\"}" source=console
+time="2026-12-07T11:10:47+07:00" level=info msg="VU 1: {\"username\":\"user02\",\"password\":\"pass02\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 2: {\"username\":\"user05\",\"password\":\"pass05\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 3: {\"username\":\"user06\",\"password\":\"pass06\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 4: {\"username\":\"user07\",\"password\":\"pass07\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 1: {\"username\":\"user08\",\"password\":\"pass08\"}" source=console
+
+running (0h00m01.0s), 4/4 VUs, 4 complete and 0 interrupted iterations
+use-all-the-data   [  25% ] 4 VUs  0h00m01.0s/1h0m0s  04/16 shared iters
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 2: {\"username\":\"user09\",\"password\":\"pass09\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 3: {\"username\":\"user10\",\"password\":\"pass10\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 4: {\"username\":\"user11\",\"password\":\"pass11\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 1: {\"username\":\"user12\",\"password\":\"pass12\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 2: {\"username\":\"user13\",\"password\":\"pass13\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 3: {\"username\":\"user14\",\"password\":\"pass14\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 4: {\"username\":\"user15\",\"password\":\"pass15\"}" source=console
+time="2026-12-07T11:10:48+07:00" level=info msg="VU 1: {\"username\":\"user16\",\"password\":\"pass16\"}" source=console
 
 
   █ TOTAL RESULTS 
 
+    HTTP
+    http_req_duration..............: avg=235.59ms min=226.19ms med=233.5ms  max=251.44ms p(90)=244.67ms p(95)=246.91ms
+      { expected_response:true }...: avg=235.59ms min=226.19ms med=233.5ms  max=251.44ms p(90)=244.67ms p(95)=246.91ms
+    http_req_failed................: 0.00%  0 out of 16
+    http_reqs......................: 16     10.515273/s
+
     EXECUTION
-    iteration_duration...: avg=696.26µs min=0s med=871.1µs max=1.21ms p(90)=1.21ms p(95)=1.21ms
-    iterations...........: 6   3443.921479/s
+    iteration_duration.............: avg=373.24ms min=226.89ms med=233.76ms max=801.22ms p(90)=794.15ms p(95)=796.7ms 
+    iterations.....................: 16     10.515273/s
+    vus............................: 4      min=4       max=4
+    vus_max........................: 4      min=4       max=4
 
     NETWORK
-    data_received........: 0 B 0 B/s
-    data_sent............: 0 B 0 B/s
+    data_received..................: 69 kB  46 kB/s
+    data_sent......................: 7.9 kB 5.2 kB/s
 
 
 
+
+running (0h00m01.5s), 0/4 VUs, 16 complete and 0 interrupted iterations
+use-all-the-data ✓ [ 100% ] 4 VUs  0h00m01.5s/1h0m0s  16/16 shared iters

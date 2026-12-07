@@ -1,0 +1,59 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/06b-group-batch.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations for each of 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/1 iters, 1 per VU
+
+running (00m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m02.0s/10m0s  0/1 iters, 1 per VU
+
+
+  █ THRESHOLDS 
+
+    group_duration{group:::batchRequests}
+    ✓ 'avg < 1000' avg=229.81ms
+
+    group_duration{group:::individualRequests}
+    ✗ 'avg < 1000' avg=1.21s
+
+    iteration_duration
+    ✗ 'avg < 1000' avg=2.44s
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=232.16ms min=226.73ms med=230.01ms max=244.49ms p(90)=238.2ms p(95)=241.35ms
+      { expected_response:true }...: avg=232.16ms min=226.73ms med=230.01ms max=244.49ms p(90)=238.2ms p(95)=241.35ms
+    http_req_failed................: 0.00%  0 out of 6
+    http_reqs......................: 6      2.457879/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.44s    min=2.44s    med=2.44s    max=2.44s    p(90)=2.44s   p(95)=2.44s   
+    iterations.....................: 1      0.409647/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 14 kB  5.7 kB/s
+    data_sent......................: 2.7 kB 1.1 kB/s
+
+
+
+
+running (00m02.4s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m02.4s/10m0s  1/1 iters, 1 per VU
+time="2026-12-07T11:09:42+07:00" level=error msg="thresholds on metrics 'group_duration{group:::individualRequests}, iteration_duration' have been crossed"

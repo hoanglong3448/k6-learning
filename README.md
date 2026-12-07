@@ -20,7 +20,7 @@ Evidence: `results/exam-01.log`, `results/exam-01-report.html`, `results/exam-02
 | Folder / file  | What goes here                                                          |
 |----------------|-------------------------------------------------------------------------|
 | `scripts/`     | One k6 script per lesson (`01-first-test.js`, …) and the exam scripts   |
-| `data/`        | Test data files (`users.json`, `users.csv`)                             |
+| `data/`        | Test data files (`users.json`, `users-object.json`, `users.csv`)        |
 | `lib/`         | Shared helper modules imported by scripts                               |
 | `results/`     | Run logs and HTML reports (committed); raw JSON output stays local      |
 | `nopcommerce/` | Docker Compose file and steps for the local store used by exam 01       |

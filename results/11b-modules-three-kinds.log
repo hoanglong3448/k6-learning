@@ -1,0 +1,44 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/11b-modules-three-kinds.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations for each of 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+time="2026-12-07T11:11:28+07:00" level=info msg="randomIntBetween(3, 50): 9" source=console
+time="2026-12-07T11:11:28+07:00" level=info msg="randomIntBetween(3, 50): 31" source=console
+time="2026-12-07T11:11:28+07:00" level=info msg="randomIntBetween(3, 50): 22" source=console
+time="2026-12-07T11:11:28+07:00" level=info msg="randomString(5): ohban" source=console
+time="2026-12-07T11:11:28+07:00" level=info msg="randomString(5): ofijw" source=console
+time="2026-12-07T11:11:28+07:00" level=info msg="status: 200" source=console
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=232.09ms min=232.09ms med=232.09ms max=232.09ms p(90)=232.09ms p(95)=232.09ms
+      { expected_response:true }...: avg=232.09ms min=232.09ms med=232.09ms max=232.09ms p(90)=232.09ms p(95)=232.09ms
+    http_req_failed................: 0.00%  0 out of 1
+    http_reqs......................: 1      1.413354/s
+
+    EXECUTION
+    iteration_duration.............: avg=707.53ms min=707.53ms med=707.53ms max=707.53ms p(90)=707.53ms p(95)=707.53ms
+    iterations.....................: 1      1.413354/s
+
+    NETWORK
+    data_received..................: 4.7 kB 6.6 kB/s
+    data_sent......................: 1.8 kB 2.5 kB/s
+
+
+
+
+running (00m00.7s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.7s/10m0s  1/1 iters, 1 per VU

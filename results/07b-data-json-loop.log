@@ -1,0 +1,56 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: scripts/07b-data-json-loop.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations for each of 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+time="2026-12-07T11:09:42+07:00" level=info msg=user01 source=console
+time="2026-12-07T11:09:42+07:00" level=info msg=pass01 source=console
+time="2026-12-07T11:09:42+07:00" level=info msg=user02 source=console
+time="2026-12-07T11:09:42+07:00" level=info msg=pass02 source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user01\",\"password\":\"pass01\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user02\",\"password\":\"pass02\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user03\",\"password\":\"pass03\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user04\",\"password\":\"pass04\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user05\",\"password\":\"pass05\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user06\",\"password\":\"pass06\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user07\",\"password\":\"pass07\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user08\",\"password\":\"pass08\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user09\",\"password\":\"pass09\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user10\",\"password\":\"pass10\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user11\",\"password\":\"pass11\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user12\",\"password\":\"pass12\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user13\",\"password\":\"pass13\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user14\",\"password\":\"pass14\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user15\",\"password\":\"pass15\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user16\",\"password\":\"pass16\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user17\",\"password\":\"pass17\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user18\",\"password\":\"pass18\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user19\",\"password\":\"pass19\"}" source=console
+time="2026-12-07T11:09:42+07:00" level=info msg="{\"username\":\"user20\",\"password\":\"pass20\"}" source=console
+
+
+  █ TOTAL RESULTS 
+
+    EXECUTION
+    iteration_duration...: avg=2.77ms min=2.77ms med=2.77ms max=2.77ms p(90)=2.77ms p(95)=2.77ms
+    iterations...........: 1   360.763375/s
+
+    NETWORK
+    data_received........: 0 B 0 B/s
+    data_sent............: 0 B 0 B/s
+
+
+
+
+running (00m00.0s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.0s/10m0s  1/1 iters, 1 per VU

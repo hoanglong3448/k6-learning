@@ -1,0 +1,1 @@
+time="2026-12-07T11:12:14+07:00" level=error msg="could not initialize 'scripts/13b-external-control.js': could not load JS test 'file:///C:/K6-Learning/scripts/13b-external-control.js': unknown executor type 'externally-controlled'"
